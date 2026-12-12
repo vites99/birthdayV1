@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday — I Have Something For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Fredoka:wght@500;600;700&family=Mali:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <!-- Subtle ambient particles canvas -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Burst confetti/sparkles canvas -->
+  <canvas id="burstCanvas" class="burst-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== SECTION 1: GIFT BOX COVER ==================== -->
+  <section id="coverSection" class="cover-section" aria-label="Birthday Gift Box">
+    <div class="cover-inner">
+      <header class="cover-heading">
+        <h1 class="cover-title">i have something</h1>
+        <p class="cover-subtitle">for you.</p>
+      </header>
+
+      <div class="gift-stage">
+        <button
+          id="giftBtn"
+          class="gift-btn"
+          type="button"
+          aria-label="Tap the gift box to open"
+        >
+          <span class="gift-glow" aria-hidden="true"></span>
+          <div class="gift-frame">
+            <img
+              src="asset/img1.png"
+              alt="Watercolor birthday gift box"
+              class="gift-img"
+              draggable="false"
+            />
+          </div>
+          <span class="gift-shadow" aria-hidden="true"></span>
+        </button>
+
+        <div class="tap-hint" aria-hidden="true">
+          <svg class="hint-arrow" viewBox="0 0 60 54" fill="none">
+            <path
+              d="M44 44 C26 44, 16 32, 16 12"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M9 19 L16 10 L24 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="hint-text">tap the gift<br />to open</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT (REVEALED ON UNWRAP) ==================== -->
+  <main id="mainContent" class="main-content" aria-hidden="true">
+    <!-- ==================== SECTION 2: CAKE & BLOW THE CANDLES ==================== -->
+    <section id="cakeSection" class="cake-section">
+      <!-- Subtle watercolor bunting garland at top -->
+      <div class="bunting-wrap" aria-hidden="true">
+        <img
+          src="asset/img2.png"
+          alt=""
+          class="bunting-img"
+          draggable="false"
+        />
+      </div>
+
+      <!-- Subtle floating watercolor balloons (softly framed on desktop) -->
+      <div class="decor-balloons decor-balloons-left" aria-hidden="true">
+        <img src="asset/img3.png" alt="" draggable="false" />
+      </div>
+      <div class="decor-balloons decor-balloons-right" aria-hidden="true">
+        <img src="asset/img3.png" alt="" draggable="false" />
+      </div>
+
+      <div class="cake-container">
+        <header class="cake-header">
+          <h2 class="cake-title-top">Happy Birthday</h2>
+          <!-- TIP: Change "Dear You" to the birthday person's name if you like -->
+          <p class="cake-title-name">Dear You</p>
+          <p class="cake-subtitle" id="cakeSubtitle">
+            Make a wish, then tap a flame or blow out the candles.
+          </p>
+        </header>
+
+        <!-- Interactive 3-Candle Watercolor Cake -->
+        <div class="cake-stage">
+          <div class="cake-crop">
+            <div class="cake-canvas-wrap">
+              <img
+                src="asset/img4.png"
+                alt="Birthday cake with three candles"
+                class="cake-img"
+                draggable="false"
+              />
+
+              <!-- 3 pixel-aligned interactive candle flames (Left, Center, Right) -->
+              <button
+                type="button"
+                class="candle-hotspot candle-1 is-lit"
+                data-candle="0"
+                aria-label="Blow out left candle"
+              >
+                <span class="flame-mask" aria-hidden="true"></span>
+                <span class="flame-glow" aria-hidden="true"></span>
+                <span class="flame-flicker" aria-hidden="true"></span>
+                <span class="smoke-wisp smoke-a" aria-hidden="true"></span>
+                <span class="smoke-wisp smoke-b" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="candle-hotspot candle-2 is-lit"
+                data-candle="1"
+                aria-label="Blow out center candle"
+              >
+                <span class="flame-mask" aria-hidden="true"></span>
+                <span class="flame-glow" aria-hidden="true"></span>
+                <span class="flame-flicker" aria-hidden="true"></span>
+                <span class="smoke-wisp smoke-a" aria-hidden="true"></span>
+                <span class="smoke-wisp smoke-b" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="candle-hotspot candle-3 is-lit"
+                data-candle="2"
+                aria-label="Blow out right candle"
+              >
+                <span class="flame-mask" aria-hidden="true"></span>
+                <span class="flame-glow" aria-hidden="true"></span>
+                <span class="flame-flicker" aria-hidden="true"></span>
+                <span class="smoke-wisp smoke-a" aria-hidden="true"></span>
+                <span class="smoke-wisp smoke-b" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Signature Dark Pill Button (Blow candles -> Wish made) -->
+          <button id="wishBtn" class="wish-pill-btn" type="button">
+            <svg class="wish-sparkle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 2.5L14.2 9.2L21 11.5L14.2 13.8L12 20.5L9.8 13.8L3 11.5L9.8 9.2L12 2.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <circle cx="19" cy="5.5" r="1.2" fill="currentColor" />
+            </svg>
+            <span id="wishBtnLabel">Blow the candles</span>
+          </button>
+
+          <a href="#letterSection" class="scroll-cue" id="scrollCue">
+            <span>scroll for your letter</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M5 8l5 5 5-5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: BIRTHDAY LETTER ==================== -->
+    <section id="letterSection" class="letter-section">
+      <!-- Seamless glossy vanilla-blush cake icing drip -->
+      <div class="drip-edge drip-top-blush" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,-4 L1440,-4 L1440,38 C1408,38 1396,88 1368,88 C1340,88 1330,42 1292,42 C1256,42 1244,72 1216,72 C1188,72 1176,34 1136,34 C1098,34 1090,104 1060,104 C1030,104 1020,44 980,44 C942,44 930,78 902,78 C874,78 862,36 822,36 C784,36 774,94 744,94 C714,94 704,42 664,42 C626,42 614,68 586,68 C558,68 546,34 506,34 C468,34 458,102 428,102 C398,102 388,44 348,44 C310,44 298,74 270,74 C242,74 230,36 190,36 C152,36 142,92 112,92 C82,92 72,42 36,42 C16,42 6,54 0,54 Z"
+            fill="rgba(166, 76, 98, 0.16)"
+            transform="translate(0, 6)"
+          />
+          <path
+            d="M0,-4 L1440,-4 L1440,38 C1408,38 1396,88 1368,88 C1340,88 1330,42 1292,42 C1256,42 1244,72 1216,72 C1188,72 1176,34 1136,34 C1098,34 1090,104 1060,104 C1030,104 1020,44 980,44 C942,44 930,78 902,78 C874,78 862,36 822,36 C784,36 774,94 744,94 C714,94 704,42 664,42 C626,42 614,68 586,68 C558,68 546,34 506,34 C468,34 458,102 428,102 C398,102 388,44 348,44 C310,44 298,74 270,74 C242,74 230,36 190,36 C152,36 142,92 112,92 C82,92 72,42 36,42 C16,42 6,54 0,54 Z"
+            fill="var(--bg-blush-end)"
+          />
+          <g fill="rgba(255, 255, 255, 0.78)">
+            <ellipse cx="107" cy="76" rx="3.4" ry="8.5" />
+            <ellipse cx="423" cy="84" rx="3.8" ry="10.5" />
+            <ellipse cx="739" cy="78" rx="3.5" ry="9" />
+            <ellipse cx="1055" cy="86" rx="3.8" ry="10.5" />
+            <ellipse cx="1363" cy="73" rx="3.2" ry="8" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="letter-container">
+        <!-- Birthday Hero Row: Sticker Avatar with Party Hat & Balloons + HAPPY BIRTHDAY -->
+        <div class="birthday-hero">
+          <div class="sticker-cluster">
+            <svg class="balloon balloon-1" viewBox="0 0 60 110" aria-hidden="true">
+              <path d="M30 62 Q22 82 32 106" stroke="#364435" stroke-width="1.8" fill="none" stroke-linecap="round" />
+              <ellipse cx="30" cy="30" rx="21" ry="26" fill="#F6C85F" stroke="#3A4738" stroke-width="2" />
+              <path d="M21 17 Q24 12 29 14" stroke="rgba(255,255,255,0.75)" stroke-width="3" stroke-linecap="round" fill="none" />
+              <polygon points="27,56 33,56 30,61" fill="#F6C85F" stroke="#3A4738" stroke-width="1.5" />
+            </svg>
+            <svg class="balloon balloon-2" viewBox="0 0 60 110" aria-hidden="true">
+              <path d="M30 62 Q38 82 28 106" stroke="#364435" stroke-width="1.8" fill="none" stroke-linecap="round" />
+              <ellipse cx="30" cy="30" rx="20" ry="25" fill="#F08A5D" stroke="#3A4738" stroke-width="2" />
+              <path d="M21 17 Q24 12 29 14" stroke="rgba(255,255,255,0.72)" stroke-width="3" stroke-linecap="round" fill="none" />
+              <polygon points="27,55 33,55 30,60" fill="#F08A5D" stroke="#3A4738" stroke-width="1.5" />
+            </svg>
+            <svg class="balloon balloon-3" viewBox="0 0 60 110" aria-hidden="true">
+              <path d="M30 62 Q23 84 31 106" stroke="#364435" stroke-width="1.8" fill="none" stroke-linecap="round" />
+              <ellipse cx="30" cy="30" rx="20" ry="25" fill="#E96D5E" stroke="#3A4738" stroke-width="2" />
+              <path d="M21 17 Q24 12 29 14" stroke="rgba(255,255,255,0.72)" stroke-width="3" stroke-linecap="round" fill="none" />
+              <polygon points="27,55 33,55 30,60" fill="#E96D5E" stroke="#3A4738" stroke-width="1.5" />
+            </svg>
+            <svg class="balloon balloon-4" viewBox="0 0 60 110" aria-hidden="true">
+              <path d="M30 62 Q36 82 27 106" stroke="#364435" stroke-width="1.8" fill="none" stroke-linecap="round" />
+              <ellipse cx="30" cy="30" rx="21" ry="26" fill="#F29CB0" stroke="#3A4738" stroke-width="2" />
+              <path d="M21 17 Q24 12 29 14" stroke="rgba(255,255,255,0.75)" stroke-width="3" stroke-linecap="round" fill="none" />
+              <polygon points="27,56 33,56 30,61" fill="#F29CB0" stroke="#3A4738" stroke-width="1.5" />
+            </svg>
+
+            <!-- TIP: Simpan ilustrasi wajah / foto sebagai asset/photo.jpg, otomatis langsung tampil di sini -->
+            <div class="avatar-sticker">
+              <svg class="party-hat" viewBox="0 0 120 115" aria-hidden="true">
+                <g fill="#FFF9E6" stroke="#E5C87A" stroke-width="1.5">
+                  <circle cx="56" cy="18" r="11" />
+                  <circle cx="49" cy="14" r="6" />
+                  <circle cx="63" cy="15" r="6" />
+                  <circle cx="56" cy="11" r="6" />
+                </g>
+                <path
+                  d="M56 22 L104 100 Q60 112 16 100 Z"
+                  fill="#6E8EE6"
+                  stroke="#FFFDF8"
+                  stroke-width="3.5"
+                  stroke-linejoin="round"
+                />
+                <circle cx="56" cy="48" r="5.5" fill="#F8D66D" />
+                <circle cx="42" cy="70" r="6.2" fill="#F8D66D" />
+                <circle cx="72" cy="70" r="6.2" fill="#F8D66D" />
+                <circle cx="32" cy="92" r="5.8" fill="#F8D66D" />
+                <circle cx="58" cy="89" r="6.4" fill="#F8D66D" />
+                <circle cx="84" cy="91" r="5.5" fill="#F8D66D" />
+                <path
+                  d="M16 100 Q60 114 104 100"
+                  fill="none"
+                  stroke="#F8D66D"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-dasharray="2 11"
+                />
+              </svg>
+
+              <div class="avatar-face">
+                <img
+                  src="asset/kono.jpg"
+                  alt="Birthday portrait"
+                  class="portrait-img"
+                />
+              </div>
+            </div>
+          </div>
+
+          <h2 class="birthday-title" aria-label="For Your Special Day">
+            <span class="title-line title-kicker">✦ for your ✦</span>
+            <span class="title-line title-main">Special Day</span>
+            <svg class="title-flourish" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+              <path
+                d="M12 10 Q55 2, 90 10 T168 9"
+                stroke="rgba(255, 245, 225, 0.72)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <circle cx="90" cy="10" r="2.6" fill="#F8D66D" />
+            </svg>
+          </h2>
+        </div>
+
+        <!-- Typewriter Letter Body -->
+        <article class="letter-body" id="letterBody" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: MINIMALIST INTERACTIVE WISH CARDS ==================== -->
+    <section id="wishesSection" class="wishes-section">
+      <!-- Seamless glossy strawberry-frosting drip (matches letter section color with zero seam) -->
+      <div class="drip-edge drip-top-frosting" aria-hidden="true">
+        <svg viewBox="0 0 1440 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,-4 L1440,-4 L1440,36 C1408,36 1396,88 1366,88 C1336,88 1326,42 1288,42 C1250,42 1238,70 1210,70 C1182,70 1170,34 1130,34 C1092,34 1082,102 1052,102 C1022,102 1012,44 972,44 C934,44 922,74 894,74 C866,74 854,36 814,36 C776,36 766,94 736,94 C706,94 696,42 656,42 C618,42 606,68 578,68 C550,68 538,34 498,34 C460,34 450,100 420,100 C390,100 380,44 340,44 C302,44 290,72 262,72 C234,72 222,36 182,36 C144,36 134,90 104,90 C74,90 64,42 30,42 C14,42 6,52 0,52 Z"
+            fill="rgba(223, 130, 152, 0.22)"
+            transform="translate(0, 6)"
+          />
+          <path
+            d="M0,-4 L1440,-4 L1440,36 C1408,36 1396,88 1366,88 C1336,88 1326,42 1288,42 C1250,42 1238,70 1210,70 C1182,70 1170,34 1130,34 C1092,34 1082,102 1052,102 C1022,102 1012,44 972,44 C934,44 922,74 894,74 C866,74 854,36 814,36 C776,36 766,94 736,94 C706,94 696,42 656,42 C618,42 606,68 578,68 C550,68 538,34 498,34 C460,34 450,100 420,100 C390,100 380,44 340,44 C302,44 290,72 262,72 C234,72 222,36 182,36 C144,36 134,90 104,90 C74,90 64,42 30,42 C14,42 6,52 0,52 Z"
+            fill="var(--cake-frosting)"
+          />
+          <!-- Soft glossy highlights + subtle cake icing sheen -->
+          <g fill="rgba(255, 255, 255, 0.44)">
+            <ellipse cx="99" cy="74" rx="3.4" ry="8.5" />
+            <ellipse cx="415" cy="83" rx="3.8" ry="10" />
+            <ellipse cx="731" cy="77" rx="3.5" ry="9" />
+            <ellipse cx="1047" cy="84" rx="3.8" ry="10" />
+            <ellipse cx="1361" cy="72" rx="3.2" ry="8" />
+            <circle cx="258" cy="59" r="3" />
+            <circle cx="890" cy="61" r="3" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="wishes-container">
+        <header class="wishes-header">
+          <h2 class="wishes-title">A few quiet wishes</h2>
+          <p class="wishes-subtitle">tap each card to flip and keep it with you.</p>
+        </header>
+
+        <div class="wish-cards-grid">
+          <button type="button" class="flip-card" aria-pressed="false">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="card-num">01</span>
+                <span class="card-badge">♡</span>
+                <h3 class="card-heading">For Today</h3>
+                <span class="card-hint">tap to open</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="card-message">
+                  Semoga hari ini penuh tawa ringan, makanan enak, dan perasaan hangat karena kamu dirayakan.
+                </p>
+                <span class="card-sign">happy birthday ✦</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="flip-card" aria-pressed="false">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="card-num">02</span>
+                <span class="card-badge">✦</span>
+                <h3 class="card-heading">For Your Dreams</h3>
+                <span class="card-hint">tap to open</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="card-message">
+                  Pelan-pelan nggak apa-apa. Semoga semua hal yang kamu usahakan diam-diam segera menemukan jalannya.
+                </p>
+                <span class="card-sign">keep going ✦</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="flip-card" aria-pressed="false">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="card-num">03</span>
+                <span class="card-badge">✿</span>
+                <h3 class="card-heading">Always Remember</h3>
+                <span class="card-hint">tap to open</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="card-message">
+                  Kamu nggak harus selalu sempurna untuk pantas dicintai. Being yourself is already more than enough.
+                </p>
+                <span class="card-sign">always proud of you ✦</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="finale-actions">
+          <a href="#cakeSection" class="back-top-link">↑ back to the cake</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BLOW-CANDLE BIRTHDAY SURPRISE POPUP ==================== -->
+  <div id="wishPopup" class="wish-popup" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="wish-popup-backdrop" id="wishPopupBackdrop"></div>
+    <div class="wish-popup-card">
+      <button id="wishPopupClose" class="wish-popup-close" type="button" aria-label="Close popup">
+        &times;
+      </button>
+
+      <div class="popup-portrait-wrap">
+        <span class="popup-halo" aria-hidden="true"></span>
+        <svg class="popup-party-hat" viewBox="0 0 120 115" aria-hidden="true">
+          <g fill="#FFF9E6" stroke="#E5C87A" stroke-width="1.5">
+            <circle cx="56" cy="18" r="11" />
+            <circle cx="49" cy="14" r="6" />
+            <circle cx="63" cy="15" r="6" />
+            <circle cx="56" cy="11" r="6" />
+          </g>
+          <path
+            d="M56 22 L104 100 Q60 112 16 100 Z"
+            fill="#6E8EE6"
+            stroke="#FFFDF8"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <circle cx="56" cy="48" r="5.5" fill="#F8D66D" />
+          <circle cx="42" cy="70" r="6.2" fill="#F8D66D" />
+          <circle cx="72" cy="70" r="6.2" fill="#F8D66D" />
+          <circle cx="32" cy="92" r="5.8" fill="#F8D66D" />
+          <circle cx="58" cy="89" r="6.4" fill="#F8D66D" />
+          <circle cx="84" cy="91" r="5.5" fill="#F8D66D" />
+        </svg>
+        <div class="popup-portrait-ring">
+          <img src="asset/kono.jpg" alt="Birthday star" class="popup-portrait-img" />
+        </div>
+        <span class="popup-spark sp-1" aria-hidden="true">✦</span>
+        <span class="popup-spark sp-2" aria-hidden="true">♡</span>
+        <span class="popup-spark sp-3" aria-hidden="true">✦</span>
+      </div>
+
+      <p class="popup-tag">✦ wish made ✦</p>
+      <h3 class="popup-title">Happy Birthday!</h3>
+      <p class="popup-text">
+        Semoga semua doa dan harapan baikmu hari ini pelan-pelan jadi nyata. Enjoy your special day!
+      </p>
+
+      <button id="popupReadLetterBtn" class="popup-cta-btn" type="button">
+        <span>Read your letter ↓</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING MUSIC PLAYER ==================== -->
+  <div class="music-player" id="musicPlayer" aria-label="Background music player">
+    <div class="vinyl-thumb" id="vinylThumb" aria-hidden="true">
+      <div class="vinyl-ring"></div>
+      <div class="vinyl-center"></div>
+    </div>
+    <div class="track-info">
+      <div class="track-title">Hannah Montana</div>
+      <div class="track-artist">Rex Orange County</div>
+    </div>
+    <div class="eq-bars" id="eqBars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <button
+      id="musicToggleBtn"
+      class="music-toggle-btn"
+      type="button"
+      aria-label="Play or pause music"
+    >
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5.5v13l11-6.5-11-6.5z" />
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="6.5" y="5" width="4" height="14" rx="1.2" />
+        <rect x="13.5" y="5" width="4" height="14" rx="1.2" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Local background music -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="asset/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

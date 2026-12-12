@@ -11,7 +11,6 @@
      ------------------------------------------------------------------------ */
   const LETTER_PARAGRAPHS = [
     { text: 'Hai Sayang,', signature: false },
-    { text: 'Hai Sayang,', signature: false },
     {
       text: 'Selamat ulang tahun, sayang! Semoga hari ini terasa hangat dan menyenangkan dari pagi sampai malam. Terima kasih sudah hadir dan jadi bagian dari cerita yang bikin hari-hari aku terasa jauh lebih berwarna. Di usia yang baru ini, semoga kesehatan, ketenangan, dan kebahagiaan kecil selalu nemenin langkahmu setiap hari.',
       signature: false,

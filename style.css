@@ -248,16 +248,17 @@ body.is-locked {
   overflow: hidden;
 }
 
-/* Subtle Watercolor Bunting at Top (Full string & flag tips unclipped) */
+/* Subtle Watercolor Bunting Hanging From Top Edge */
 .bunting-wrap {
   position: absolute;
-  top: 6px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(540px, 92vw);
+  width: min(620px, 108vw);
   pointer-events: none;
   z-index: 2;
-  opacity: 0.92;
+  opacity: 0.94;
+  transform-origin: top center;
   animation: buntingSway 6.5s ease-in-out infinite;
 }
 
@@ -265,7 +266,7 @@ body.is-locked {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: -31%;
+  margin-top: -36.5%;
   margin-bottom: -31%;
 }
 
